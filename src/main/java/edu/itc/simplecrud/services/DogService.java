@@ -10,6 +10,7 @@ import edu.itc.simplecrud.dtos.CreateDogRequest;
 import edu.itc.simplecrud.dtos.UpdateDogRequest;
 import edu.itc.simplecrud.models.Dog;
 import edu.itc.simplecrud.repositories.DogRepository;
+import jakarta.transaction.Transactional;
 
 @Service
 public class DogService {
@@ -61,6 +62,17 @@ public class DogService {
             "result", dog
         );
     }
+
+    // Alternative way UPDATE
+    // Using Transactional + Dirty checking from Hibernate
+    // @Transactional
+    // public Map<String, Object> update(Long id, UpdateDogRequest request) {
+    //     Dog dog = findById(id);              // managed + snapshot taken
+    //     if (request.name() != null) dog.setName(request.name());
+    //     if (request.age() != null)  dog.setAge(request.age());
+    //     // no save() needed: flush compares dog with snapshot -> UPDATE
+    //     return Map.of("message", String.format("Dog with id %d updated successfully", dog.getId()), "result", dog);
+    // }
     
     // DELETE
     public Map<String, Object> delete(Long id) {
